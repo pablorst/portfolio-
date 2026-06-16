@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FRAME — Photography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* ── TOKENS ── */
+  :root {
+    --film-white:   #F7F5F2;
+    --charcoal:     #1A1A1A;
+    --mid-grey:     #8C8C8C;
+    --light-grey:   #D4D0CA;
+    --fuji-red:     #C8102E;
+    --overlay:      rgba(26,26,26,0.55);
+
+    --ff-display: 'Cormorant Garamond', Georgia, serif;
+    --ff-body:    'Inter', system-ui, sans-serif;
+
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ── RESET ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--film-white);
+    color: var(--charcoal);
+    font-family: var(--ff-body);
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  img { display: block; width: 100%; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ── GRAIN OVERLAY ── */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 128px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 48px;
+    transition: background 0.4s var(--ease-out), padding 0.3s;
+  }
+  nav.scrolled {
+    background: rgba(247,245,242,0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 16px 48px;
+    border-bottom: 1px solid var(--light-grey);
+  }
+  .nav-logo {
+    font-family: var(--ff-display);
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--fuji-red); }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid-grey);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--charcoal); }
+
+  /* ── HERO ── */
+  #home {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #2C2C2C 0%, #4A4540 40%, #1A1A1A 100%);
+  }
+  /* Simulated photo scenes using CSS */
+  .hero-scene {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .hero-scene::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 70% at 65% 40%, rgba(180,160,130,0.25) 0%, transparent 70%),
+      radial-gradient(ellipse 30% 50% at 25% 60%, rgba(100,90,80,0.3) 0%, transparent 60%),
+      linear-gradient(160deg, #1C1A18 0%, #2E2820 35%, #1A1714 70%, #0F0E0C 100%);
+  }
+  .hero-scene::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 55%;
+    background: linear-gradient(to top, rgba(10,9,8,0.85) 0%, transparent 100%);
+  }
+  /* Decorative light shapes */
+  .hero-light {
+    position: absolute;
+    width: 340px; height: 560px;
+    top: 5%; right: 18%;
+    background: radial-gradient(ellipse, rgba(210,185,150,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+    transform: rotate(-15deg);
+  }
+  .hero-light-2 {
+    position: absolute;
+    width: 200px; height: 200px;
+    top: 30%; left: 10%;
+    background: radial-gradient(ellipse, rgba(150,130,110,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 48px 80px;
+    max-width: 700px;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--fuji-red);
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+  .hero-title {
+    font-family: var(--ff-display);
+    font-size: clamp(52px, 8vw, 100px);
+    font-weight: 300;
+    line-height: 0.95;
+    color: var(--film-white);
+    letter-spacing: -0.01em;
+  }
+  .hero-title em {
+    font-style: italic;
+    font-weight: 300;
+  }
+  .hero-sub {
+    margin-top: 28px;
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(247,245,242,0.55);
+    letter-spacing: 0.04em;
+    max-width: 360px;
+    line-height: 1.7;
+  }
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    right: 48px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: rgba(247,245,242,0.35);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .hero-scroll-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, rgba(247,245,242,0.35), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 0.7; transform: scaleY(1.1); }
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 120px 48px; }
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--fuji-red);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .section-title {
+    font-family: var(--ff-display);
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  /* ── INTRO STRIP ── */
+  .intro-strip {
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 360px;
+    border-top: 1px solid var(--light-grey);
+    border-bottom: 1px solid var(--light-grey);
+  }
+  .intro-text {
+    padding: 80px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid var(--light-grey);
+  }
+  .intro-text p {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--mid-grey);
+    max-width: 400px;
+    margin-top: 20px;
+  }
+  .intro-text p strong {
+    color: var(--charcoal);
+    font-weight: 400;
+  }
+  .intro-stats {
+    padding: 80px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 48px;
+  }
+  .stat-item {}
+  .stat-num {
+    font-family: var(--ff-display);
+    font-size: 52px;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mid-grey);
+    margin-top: 6px;
+  }
+
+  /* ── GALLERY ── */
+  #gallery { padding-top: 100px; padding-bottom: 100px; }
+  .gallery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 56px;
+  }
+  .gallery-filter {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+    align-items: center;
+  }
+  .gallery-filter button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--ff-body);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid-grey);
+    padding: 4px 0;
+    border-bottom: 1px solid transparent;
+    transition: all 0.2s;
+  }
+  .gallery-filter button.active,
+  .gallery-filter button:hover {
+    color: var(--charcoal);
+    border-bottom-color: var(--charcoal);
+  }
+
+  /* Masonry-style grid */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: 60px;
+    gap: 3px;
+  }
+  .photo-cell {
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+  }
+  .photo-cell:nth-child(1)  { grid-column: 1 / 6;   grid-row: 1 / 8; }
+  .photo-cell:nth-child(2)  { grid-column: 6 / 9;   grid-row: 1 / 5; }
+  .photo-cell:nth-child(3)  { grid-column: 9 / 13;  grid-row: 1 / 6; }
+  .photo-cell:nth-child(4)  { grid-column: 6 / 9;   grid-row: 5 / 9; }
+  .photo-cell:nth-child(5)  { grid-column: 9 / 11;  grid-row: 6 / 10; }
+  .photo-cell:nth-child(6)  { grid-column: 11 / 13; grid-row: 6 / 9; }
+  .photo-cell:nth-child(7)  { grid-column: 1 / 4;   grid-row: 8 / 13; }
+  .photo-cell:nth-child(8)  { grid-column: 4 / 8;   grid-row: 9 / 13; }
+  .photo-cell:nth-child(9)  { grid-column: 8 / 11;  grid-row: 10 / 14; }
+  .photo-cell:nth-child(10) { grid-column: 11 / 13; grid-row: 9 / 13; }
+
+  /* CSS-painted placeholder "photos" with tonal scenes */
+  .photo-inner {
+    width: 100%; height: 100%;
+    transition: transform 0.7s var(--ease-out);
+    position: relative;
+  }
+  .photo-cell:hover .photo-inner { transform: scale(1.04); }
+  .photo-inner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(26,26,26,0);
+    transition: background 0.3s;
+  }
+  .photo-cell:hover .photo-inner::after { background: rgba(26,26,26,0.15); }
+
+  /* Each "photo" is a unique tonal gradient scene */
+  .ph-1 { background: linear-gradient(160deg,#3B3530 0%,#1C1814 40%,#2A2520 100%); }
+  .ph-2 { background: linear-gradient(200deg,#C8B89A 0%,#8A7460 40%,#3C3028 100%); }
+  .ph-3 { background: linear-gradient(120deg,#D0C8BE 0%,#9C9088 35%,#4A4440 100%); }
+  .ph-4 { background: linear-gradient(170deg,#E8E0D4 0%,#B0A898 50%,#685E54 100%); }
+  .ph-5 { background: linear-gradient(200deg,#1A1C20 0%,#2E3238 40%,#4A5058 100%); }
+  .ph-6 { background: linear-gradient(140deg,#D4C8B4 0%,#A09080 50%,#504540 100%); }
+  .ph-7 { background: linear-gradient(180deg,#2C2420 0%,#48382E 50%,#6A5448 100%); }
+  .ph-8 { background: linear-gradient(110deg,#E0D8CC 0%,#C0B8A8 35%,#807060 100%); }
+  .ph-9 { background: linear-gradient(155deg,#181818 0%,#303030 45%,#585858 100%); }
+  .ph-10 { background: linear-gradient(200deg,#C4B09C 0%,#887868 50%,#382E28 100%); }
+
+  /* Subtle texture on photos */
+  .photo-inner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+    background-size: 150px;
+    opacity: 0.5;
+    z-index: 1;
+    mix-blend-mode: overlay;
+  }
+
+  /* Photo caption on hover */
+  .photo-caption {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 20px 16px 14px;
+    background: linear-gradient(to top, rgba(10,8,6,0.8) 0%, transparent 100%);
+    z-index: 2;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: all 0.3s;
+  }
+  .photo-cell:hover .photo-caption { opacity: 1; transform: translateY(0); }
+  .photo-caption-title {
+    font-family: var(--ff-display);
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(247,245,242,0.9);
+    letter-spacing: 0.03em;
+  }
+  .photo-caption-meta {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: rgba(247,245,242,0.45);
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--charcoal); color: var(--film-white); }
+  .about-inner {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-portrait {
+    position: relative;
+    padding-top: 130%;
+    overflow: hidden;
+  }
+  .about-portrait-img {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(155deg, #3A3530 0%, #1C1814 35%, #2E2822 65%, #404038 100%);
+  }
+  .about-portrait-img::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E");
+    background-size: 150px;
+    mix-blend-mode: overlay;
+  }
+  /* Silhouette hint */
+  .about-portrait-img::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 55%;
+    height: 80%;
+    background: radial-gradient(ellipse 70% 90% at 50% 70%, rgba(60,50,40,0.7) 0%, transparent 70%);
+    border-radius: 50% 50% 0 0;
+  }
+  .about-portrait-label {
+    position: absolute;
+    bottom: 16px; left: 16px;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(247,245,242,0.3);
+  }
+  .about-content { padding-top: 8px; }
+  .about-content .section-label { color: rgba(200,16,46,0.8); }
+  .about-content .section-title { color: var(--film-white); }
+  .about-body {
+    margin-top: 32px;
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.9;
+    color: rgba(247,245,242,0.6);
+  }
+  .about-body p + p { margin-top: 20px; }
+  .about-body strong { color: var(--film-white); font-weight: 400; }
+  .about-gear {
+    margin-top: 52px;
+    padding-top: 36px;
+    border-top: 1px solid rgba(247,245,242,0.1);
+  }
+  .about-gear-label {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(247,245,242,0.3);
+    margin-bottom: 20px;
+  }
+  .gear-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+  }
+  .gear-list li {
+    border: 1px solid rgba(247,245,242,0.15);
+    padding: 6px 14px;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: rgba(247,245,242,0.55);
+    border-radius: 2px;
+  }
+
+  /* ── SERVICES ── */
+  #services { padding: 120px 48px; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--light-grey);
+    border: 1px solid var(--light-grey);
+    margin-top: 64px;
+  }
+  .service-card {
+    background: var(--film-white);
+    padding: 48px 40px;
+    transition: background 0.3s;
+  }
+  .service-card:hover { background: #F0EDE8; }
+  .service-num {
+    font-family: var(--ff-display);
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--light-grey);
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+  .service-name {
+    font-family: var(--ff-display);
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .service-desc {
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--mid-grey);
+  }
+
+  /* ── CONTACT ── */
+  #contact { padding: 120px 48px; background: var(--film-white); border-top: 1px solid var(--light-grey); }
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .contact-left .section-title { margin-bottom: 24px; }
+  .contact-left p {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--mid-grey);
+    max-width: 380px;
+  }
+  .contact-info {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .contact-info-row {
+    display: flex;
+    gap: 20px;
+    align-items: baseline;
+  }
+  .contact-info-key {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--light-grey);
+    width: 90px;
+    flex-shrink: 0;
+  }
+  .contact-info-val {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--charcoal);
+  }
+  .contact-info-val a:hover { color: var(--fuji-red); }
+
+  /* Form */
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .form-field label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid-grey);
+  }
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    font-family: var(--ff-body);
+    font-size: 14px;
+    font-weight: 300;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--light-grey);
+    padding: 10px 0;
+    color: var(--charcoal);
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+    border-radius: 0;
+    width: 100%;
+  }
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus {
+    border-bottom-color: var(--charcoal);
+  }
+  .form-field textarea { resize: none; min-height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  .btn-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--charcoal);
+    color: var(--film-white);
+    border: none;
+    padding: 16px 36px;
+    font-family: var(--ff-body);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    align-self: flex-start;
+    margin-top: 8px;
+  }
+  .btn-submit:hover { background: var(--fuji-red); }
+  .btn-arrow { transition: transform 0.2s; }
+  .btn-submit:hover .btn-arrow { transform: translateX(4px); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 40px 48px;
+    border-top: 1px solid var(--light-grey);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-logo {
+    font-family: var(--ff-display);
+    font-size: 18px;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .footer-logo span { color: var(--fuji-red); }
+  .footer-copy {
+    font-size: 11px;
+    color: var(--light-grey);
+    letter-spacing: 0.06em;
+  }
+  .footer-social {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+  }
+  .footer-social a {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid-grey);
+    transition: color 0.2s;
+  }
+  .footer-social a:hover { color: var(--charcoal); }
+
+  /* ── LIGHTBOX ── */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    background: rgba(10,8,6,0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s;
+  }
+  .lightbox.open { opacity: 1; pointer-events: all; }
+  .lightbox-img {
+    max-width: min(800px, 85vw);
+    max-height: 75vh;
+    aspect-ratio: 3/2;
+  }
+  .lightbox-close {
+    position: absolute;
+    top: 28px; right: 36px;
+    font-size: 24px;
+    color: rgba(247,245,242,0.5);
+    cursor: pointer;
+    background: none;
+    border: none;
+    transition: color 0.2s;
+    line-height: 1;
+  }
+  .lightbox-close:hover { color: var(--film-white); }
+  .lightbox-info {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+  }
+  .lightbox-title {
+    font-family: var(--ff-display);
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--film-white);
+    letter-spacing: 0.05em;
+  }
+  .lightbox-meta {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: rgba(247,245,242,0.35);
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  /* ── REVEAL ANIMATION ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    nav.scrolled { padding: 14px 24px; }
+    .nav-links { gap: 20px; }
+    section { padding: 80px 24px; }
+    .hero-content { padding: 0 24px 64px; }
+    .hero-scroll { right: 24px; }
+    .intro-strip { grid-template-columns: 1fr; }
+    .intro-text { border-right: none; border-bottom: 1px solid var(--light-grey); padding: 48px 24px; }
+    .intro-stats { flex-direction: row; flex-wrap: wrap; padding: 48px 24px; }
+    .about-inner { grid-template-columns: 1fr; gap: 40px; }
+    .about-portrait { padding-top: 70%; }
+    .services-grid { grid-template-columns: 1fr; }
+    .contact-inner { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 20px; text-align: center; }
+    .gallery-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-auto-rows: 180px;
+    }
+    .photo-cell:nth-child(n) { grid-column: auto; grid-row: auto; }
+    .gallery-header { flex-direction: column; gap: 24px; align-items: flex-start; }
+    .form-row { grid-template-columns: 1fr; }
+    #services { padding: 80px 24px; }
+    #contact { padding: 80px 24px; }
+    #about { padding: 80px 24px; }
+    footer { padding: 32px 24px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="nav-logo">Frame<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#gallery">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-scene">
+    <div class="hero-light"></div>
+    <div class="hero-light-2"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Available for commissions — 2026</p>
+    <h1 class="hero-title">Light<br><em>held still</em></h1>
+    <p class="hero-sub">Documentary and fine-art photography. Shot on film and digital — from the streets of Tokyo to the quiet of the Scottish Highlands.</p>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- INTRO STRIP -->
+<div class="intro-strip">
+  <div class="intro-text reveal">
+    <div class="section-label">The practice</div>
+    <p>A decade spent learning to <strong>slow down</strong> — to wait for the moment where light and subject and silence align. Inspired by the restraint of <strong>Fujifilm's film simulations</strong> and the precision of Japanese design, every frame is a considered one.</p>
+  </div>
+  <div class="intro-stats reveal">
+    <div class="stat-item">
+      <div class="stat-num">340+</div>
+      <div class="stat-label">Published works</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">12</div>
+      <div class="stat-label">Years in practice</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">38</div>
+      <div class="stat-label">Countries documented</div>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-header reveal">
+    <div>
+      <div class="section-label">Selected work</div>
+      <h2 class="section-title">The Portfolio</h2>
+    </div>
+    <ul class="gallery-filter">
+      <li><button class="active" onclick="filterGallery('all', this)">All</button></li>
+      <li><button onclick="filterGallery('portrait', this)">Portrait</button></li>
+      <li><button onclick="filterGallery('landscape', this)">Landscape</button></li>
+      <li><button onclick="filterGallery('street', this)">Street</button></li>
+    </ul>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="photo-cell" data-cat="landscape" onclick="openLightbox('Seiun Ridge', 'Hokkaido, Japan · 2024 · Fujifilm GFX 100S', 'ph-1')">
+      <div class="photo-inner ph-1"></div>
+      <div class="photo-caption">
+        <div class="photo-caption-title">Seiun Ridge</div>
+        <div class="photo-caption-meta">Hokkaido · 2024</div>
+      </div>
+    </div>
+    <div class="photo-cell" data-cat="portrait" onclick="openLightbox('Winter Light', 'Edinburgh, Scotland · 2023 · Hasselblad 500cm', 'ph-2')">
+      <div class="photo-inner ph-2"></div>
+      <div class="photo-caption">
+        <div class="photo-caption-title">Winter Light</div>
+        <div class="photo-caption-meta">Edinburgh · 2023</div>
+      </div>
+    </div>
+    <div class="photo-cell" data-cat="portrait" onclick="openLightbox('The Seamstress', 'Oaxaca, Mexico · 2023 · Leica M6', 'ph-3')">
+      <div class="photo-inner ph-3"></div>
+      <div class="photo-caption">
+        <div class="photo-caption-title">The Seamstress</div>
+        <div class="photo-caption-meta">Oaxaca · 2023</div>
+      </div>
+    </div>
+    <div class="photo-cell" data-cat="landscape" onclick="openLightbox('Coastal Fog', 'Big Sur, California · 2024 · Sony A7R V', 'ph-4')">
+      <div class="photo-inner ph-4"></div>
+      <div class="photo-caption">
+        <div class="photo-caption-title">Coastal Fog</div>
+        <div class="photo-caption-meta">Big Sur · 2024</div>
+      </div>
+    </div>
+    <div class="photo-cell" data-cat="street" onclick="openLightbox('Midnight Station', 'Shinjuku, Japan · 2023 · Fujifilm X-Pro3', 'ph-5')">
+      <div class="photo-inner ph-5"></div>
+      <div class="photo-caption">
+        <div class="photo-caption-title">Midnight Station</div>
+        <div class="photo-caption-meta">Shinjuku · 2023</div>
+      </div>
+    </div>
+    <div class="photo-cell" data-cat="landscape" onclick="openLightbox('Tide Pools', 'Lofoten Islands · 2022 · Phase One', 'ph-6')">
+      <div class="photo-inner ph-6"></div>
+      <div class="photo-caption">
+        <div class="photo-caption-title">Tide Pools</div>
+        <div class="photo-caption-meta">Lofoten · 2022</div>
+      </div>
+    </div>
+    <div class="photo-cell" data-cat="portrait" onclick="openLightbox('The Fisherman', 'Marseille, France · 2022 · Leica M Monochrom', 'ph-7')">
+      <div class="photo-inner ph-7"></div>
+      <div class="photo-caption">
+        <div class="photo-caption-title">The Fisherman</div>
+        <div class="photo-caption-meta">Marseille · 2022</div>
+      </div>
+    </div>
+    <div class="photo-cell" data-cat="landscape" onclick="openLightbox('Alpine Silence', 'Dolomites, Italy · 2024 · Fujifilm GFX 50S', 'ph-8')">
+      <div class="photo-inner ph-8"></div>
+      <div class="photo-caption">
+        <div class="photo-caption-title">Alpine Silence</div>
+        <div class="photo-caption-meta">Dolomites · 2024</div>
+      </div>
+    </div>
+    <div class="photo-cell" data-cat="street" onclick="openLightbox('Rain, 3am', 'Shibuya, Japan · 2023 · Fujifilm X100V', 'ph-9')">
+      <div class="photo-inner ph-9"></div>
+      <div class="photo-caption">
+        <div class="photo-caption-title">Rain, 3am</div>
+        <div class="photo-caption-meta">Shibuya · 2023</div>
+      </div>
+    </div>
+    <div class="photo-cell" data-cat="portrait" onclick="openLightbox('Last Light', 'Marrakech, Morocco · 2022 · Nikon F6', 'ph-10')">
+      <div class="photo-inner ph-10"></div>
+      <div class="photo-caption">
+        <div class="photo-caption-title">Last Light</div>
+        <div class="photo-caption-meta">Marrakech · 2022</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-portrait reveal">
+      <div class="about-portrait-img"></div>
+      <div class="about-portrait-label">Self — Kyoto, 2024</div>
+    </div>
+    <div class="about-content reveal">
+      <div class="section-label">The photographer</div>
+      <h2 class="section-title" style="color: var(--film-white);">A quiet<br><em>attention</em></h2>
+      <div class="about-body">
+        <p>My name is <strong>Alex Mercer</strong>. I'm a documentary and fine-art photographer based between London and Tokyo, working across landscape, portrait, and street photography.</p>
+        <p>I came to photography through <strong>darkroom printing</strong> — learning first to see in silver, to understand exposure as a physical act. That slow, tactile process still informs everything I shoot, whether I'm holding a medium-format camera or a 35mm point-and-shoot.</p>
+        <p>The work is about <strong>attention</strong>. About finding the frame that could not exist five seconds earlier, or five seconds later. Influenced by Daido Moriyama's grain and Hiroshi Sugimoto's stillness — but always looking for something that feels distinctly mine.</p>
+      </div>
+      <div class="about-gear">
+        <div class="about-gear-label">Current kit</div>
+        <ul class="gear-list">
+          <li>Fujifilm GFX 100S</li>
+          <li>Fujifilm X-Pro3</li>
+          <li>Leica M6 TTL</li>
+          <li>Hasselblad 500cm</li>
+          <li>Kodak Portra 400</li>
+          <li>Fuji Provia 100F</li>
+          <li>Ilford HP5+</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="reveal">
+    <div class="section-label">What I offer</div>
+    <h2 class="section-title">Commissions<br><em>&amp; collaboration</em></h2>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-num">I</div>
+      <div class="service-name">Editorial &amp;<br>Commercial</div>
+      <p class="service-desc">Brand campaigns, magazine editorials, and advertising work. I bring the same compositional rigour and tonal sensitivity to commercial briefs as to personal projects.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">II</div>
+      <div class="service-name">Portrait<br>Sessions</div>
+      <p class="service-desc">Individuals, artists, and professionals. Shot in natural light or on location. Available in film or digital; black-and-white or colour — always printed in-house.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">III</div>
+      <div class="service-name">Fine-Art<br>Prints</div>
+      <p class="service-desc">Archival pigment prints on Hahnemühle Photo Rag. Limited editions, signed and numbered. Available framed or unframed for collectors and interior projects.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-left reveal">
+      <div class="section-label">Get in touch</div>
+      <h2 class="section-title">Let's make<br><em>something</em></h2>
+      <p>Whether you have a project in mind, want to discuss a commission, or are simply looking to add a print to your collection — I'd love to hear from you.</p>
+      <div class="contact-info">
+        <div class="contact-info-row">
+          <span class="contact-info-key">Email</span>
+          <span class="contact-info-val"><a href="mailto:hello@framebymercer.com">hello@framebymercer.com</a></span>
+        </div>
+        <div class="contact-info-row">
+          <span class="contact-info-key">Based in</span>
+          <span class="contact-info-val">London &amp; Tokyo</span>
+        </div>
+        <div class="contact-info-row">
+          <span class="contact-info-key">Instagram</span>
+          <span class="contact-info-val"><a href="#">@framebymercer</a></span>
+        </div>
+        <div class="contact-info-row">
+          <span class="contact-info-key">Response</span>
+          <span class="contact-info-val">Within 48 hours</span>
+        </div>
+      </div>
+    </div>
+    <form class="contact-form reveal" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-field">
+          <label>First name</label>
+          <input type="text" placeholder="Alex" required>
+        </div>
+        <div class="form-field">
+          <label>Last name</label>
+          <input type="text" placeholder="Mercer">
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Email</label>
+        <input type="email" placeholder="hello@studio.com" required>
+      </div>
+      <div class="form-field">
+        <label>Enquiry type</label>
+        <select>
+          <option value="">Select a type</option>
+          <option>Editorial commission</option>
+          <option>Portrait session</option>
+          <option>Fine-art print</option>
+          <option>Workshop or talk</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Message</label>
+        <textarea placeholder="Tell me about your project…"></textarea>
+      </div>
+      <button type="submit" class="btn-submit">
+        Send message <span class="btn-arrow">→</span>
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Frame<span>.</span></div>
+  <p class="footer-copy">© 2026 Alex Mercer Photography. All rights reserved.</p>
+  <ul class="footer-social">
+    <li><a href="#">Instagram</a></li>
+    <li><a href="#">Vsco</a></li>
+    <li><a href="#">LinkedIn</a></li>
+  </ul>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <div class="lightbox-img" id="lightbox-img" style="border-radius:1px;"></div>
+  <div class="lightbox-info">
+    <div class="lightbox-title" id="lightbox-title"></div>
+    <div class="lightbox-meta" id="lightbox-meta"></div>
+  </div>
+</div>
+
+<script>
+  // NAV scroll behaviour
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Gallery filter
+  function filterGallery(cat, btn) {
+    document.querySelectorAll('.gallery-filter button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.photo-cell').forEach(cell => {
+      const match = cat === 'all' || cell.dataset.cat === cat;
+      cell.style.opacity = match ? '1' : '0.2';
+      cell.style.pointerEvents = match ? 'all' : 'none';
+      cell.style.transition = 'opacity 0.4s';
+    });
+  }
+
+  // Lightbox
+  function openLightbox(title, meta, cls) {
+    const lb = document.getElementById('lightbox');
+    const img = document.getElementById('lightbox-img');
+    img.className = 'lightbox-img ' + cls;
+    img.style.width = 'min(800px, 85vw)';
+    img.style.height = 'clamp(240px, 55vh, 540px)';
+    document.getElementById('lightbox-title').textContent = title;
+    document.getElementById('lightbox-meta').textContent = meta;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+  // Contact form
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-submit');
+    btn.textContent = 'Message sent ✓';
+    btn.style.background = '#2A5C45';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.innerHTML = 'Send message <span class="btn-arrow">→</span>';
+      btn.style.background = '';
+      btn.disabled = false;
+      e.target.reset();
+    }, 3000);
+  }
+</script>
+</body>
+</html>
